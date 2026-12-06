@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #D92B4B;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #4C0A19;
+  --color-on-primary-container: #FFDADB;
+  --color-coral-bright: #F84464;
+  --color-secondary: #0D9488;
+  --color-on-secondary: #1D1D1D;
+  --color-secondary-container: #083D38;
+  --color-on-secondary-container: #71F8E4;
+  --color-teal-seat: #14B8A6;
+  --color-tertiary: #61DD98;
+  --color-on-tertiary: #00391F;
+  --color-error: #FF5449;
+  --color-on-error: #2A2A2A;
+  --color-error-container: #690005;
+  --color-on-error-container: #FFDAD6;
+  --color-warning: #F59E0B;
+  --color-on-warning: #171B26;
+  --color-background: #0F131E;
+  --color-on-background: #F1F5F9;
+  --color-surface: #0F131E;
+  --color-surface-dim: #0A0E17;
+  --color-surface-bright: #2C3242;
+  --color-surface-container-lowest: #0A0E17;
+  --color-surface-container-low: #151A28;
+  --color-surface-container: #1B2132;
+  --color-surface-container-high: #232A3E;
+  --color-surface-container-highest: #2C344C;
+  --color-on-surface: #F1F5F9;
+  --color-surface-variant: #232A3E;
+  --color-on-surface-variant: #A7ABBA;
+  --color-outline: #5A6278;
+  --color-outline-variant: #2C344C;
+  --color-seat-booked: #3A4154;
+  --color-on-seat-booked: #A6ADBC;
+
+  --font-display: "Wix Madefor Display", sans-serif;
+  --font-headline: "Wix Madefor Display", sans-serif;
+  --font-title: "Instrument Sans", sans-serif;
+  --font-body: "Instrument Sans", sans-serif;
+  --font-label: "Instrument Sans", sans-serif;
+  --font-mono: "Source Code Pro", monospace;
+}
+
+@layer base {
+  html {
+    background-color: #0F131E;
+    color: #F1F5F9;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible {
+    outline: 2px solid #14B8A6;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@media print {
+  body {
+    background-color: #0F131E !important;
+    color: #F1F5F9 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

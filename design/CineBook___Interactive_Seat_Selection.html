@@ -1,0 +1,367 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineBook — Interactive Seat Selection</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="af2c644c9d34cf50===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#D92B4B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#4C0A19',
+        'on-primary-container': '#FFDADB',
+        'coral-bright': '#F84464',
+        'secondary': '#0D9488',
+        'on-secondary': '#1D1D1D',
+        'secondary-container': '#083D38',
+        'on-secondary-container': '#71F8E4',
+        'teal-seat': '#14B8A6',
+        'tertiary': '#61DD98',
+        'on-tertiary': '#00391F',
+        'error': '#FF5449',
+        'on-error': '#2A2A2A',
+        'error-container': '#690005',
+        'on-error-container': '#FFDAD6',
+        'warning': '#F59E0B',
+        'on-warning': '#171B26',
+        'background': '#0F131E',
+        'on-background': '#F1F5F9',
+        'surface': '#0F131E',
+        'surface-dim': '#0A0E17',
+        'surface-bright': '#2C3242',
+        'surface-container-lowest': '#0A0E17',
+        'surface-container-low': '#151A28',
+        'surface-container': '#1B2132',
+        'surface-container-high': '#232A3E',
+        'surface-container-highest': '#2C344C',
+        'on-surface': '#F1F5F9',
+        'surface-variant': '#232A3E',
+        'on-surface-variant': '#A7ABBA',
+        'outline': '#5A6278',
+        'outline-variant': '#2C344C',
+        'seat-booked': '#3A4154',
+        'on-seat-booked': '#A6ADBC',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'section': '56px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Contextual Seat Selection Header -->
+    <header class="sticky top-0 z-40 bg-surface-container-low/95 border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-md md:px-lg h-16 flex items-center justify-between gap-md">
+        <div class="flex items-center gap-md">
+          <a href="../theatre-showtimes/TheatreShowtimes.html" class="inline-flex items-center gap-xs px-sm py-xs rounded bg-surface-container border border-outline-variant text-on-surface hover:bg-surface-container-high font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span>Showtimes</span>
+          </a>
+          <div>
+            <h1 data-design-text-token="title-lg" id="seat-movie-title" class="font-headline text-title-lg text-on-surface">Dune: Solaris</h1>
+            <p data-design-text-token="body-sm" id="seat-show-meta" class="font-body text-body-sm text-on-surface-variant">PVR ICON: Phoenix Palladium • Fri, 28 Nov • 07:30 PM</p>
+          </div>
+        </div>
+        <span data-design-text-token="label-md" class="hidden sm:inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface-container border border-outline-variant font-label text-label-md text-teal-seat">
+          IMAX 2D
+        </span>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-md md:px-lg py-xl grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+      <!-- Left: Cinema Screen & Interactive Seat Map -->
+      <section class="lg:col-span-8 rounded-xl bg-surface-container border border-outline-variant p-lg md:p-xl flex flex-col gap-xl">
+        <!-- Cinema Screen Indicator -->
+        <div class="flex flex-col items-center gap-sm">
+          <div class="w-4/5 max-w-lg h-2 rounded-full bg-teal-seat/70"></div>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase tracking-widest">All eyes this way — Cinema Screen</span>
+        </div>
+
+        <!-- Seat Availability Legend -->
+        <div class="flex flex-wrap items-center justify-center gap-lg py-sm px-md rounded-lg bg-surface-container-low border border-outline-variant">
+          <div class="flex items-center gap-sm">
+            <span class="w-5 h-5 rounded-sm bg-secondary border border-teal-seat inline-block"></span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Available</span>
+          </div>
+          <div class="flex items-center gap-sm">
+            <span class="w-5 h-5 rounded-sm bg-primary border border-coral-bright inline-block"></span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Selected</span>
+          </div>
+          <div class="flex items-center gap-sm">
+            <span class="w-5 h-5 rounded-sm bg-seat-booked border border-outline inline-block"></span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-seat-booked">Already Booked</span>
+          </div>
+        </div>
+
+        <!-- Seat Sections: Premium (A), Standard (B, C), Economy (D, E) -->
+        <div id="seat-map" class="flex flex-col gap-lg overflow-x-auto pb-sm">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <!-- Right: Live Booking Summary Panel -->
+      <aside class="lg:col-span-4 sticky top-24 rounded-xl bg-surface-container border border-outline-variant p-lg flex flex-col gap-lg">
+        <div>
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Booking Summary</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant mt-xs">Click available teal seats to add or remove</p>
+        </div>
+
+        <div class="flex flex-col gap-sm py-md border-y border-outline-variant">
+          <div class="flex items-center justify-between gap-sm">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Selected Seats</span>
+            <span data-design-text-token="mono-md" id="summary-seats" class="font-mono text-mono-md text-on-surface text-right">C5, C6</span>
+          </div>
+          <div class="flex items-center justify-between gap-sm">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Tickets</span>
+            <span data-design-text-token="mono-md" id="summary-count" class="font-mono text-mono-md text-on-surface tabular-nums">2</span>
+          </div>
+          <div class="flex items-center justify-between gap-sm">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Subtotal</span>
+            <span data-design-text-token="mono-md" id="summary-subtotal" class="font-mono text-mono-md text-on-surface tabular-nums">₹600</span>
+          </div>
+          <div class="flex items-center justify-between gap-sm">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Convenience Fee</span>
+            <span data-design-text-token="mono-md" id="summary-fee" class="font-mono text-mono-md text-on-surface tabular-nums">₹60</span>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-sm">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Total Amount</span>
+          <span data-design-text-token="headline-md" id="summary-total" class="font-headline text-headline-md text-coral-bright tabular-nums">₹660</span>
+        </div>
+
+        <a id="proceed-btn" href="../checkout/Checkout.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-sm px-lg py-md min-h-[48px] rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-coral-bright">
+          <span data-design-text-token="label-lg">Proceed to Checkout</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+        </a>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const SECTIONS = [
+        {
+          name: "Premium Recliner",
+          price: 450,
+          rows: [
+            { label: "A", booked: ["A3", "A4", "A8"] }
+          ]
+        },
+        {
+          name: "Standard Executive",
+          price: 300,
+          rows: [
+            { label: "B", booked: ["B2", "B5", "B6"] },
+            { label: "C", booked: ["C1", "C9", "C10"] }
+          ]
+        },
+        {
+          name: "Economy Classic",
+          price: 200,
+          rows: [
+            { label: "D", booked: ["D4", "D5"] },
+            { label: "E", booked: ["E7", "E8"] }
+          ]
+        }
+      ];
+
+      const SEATS_PER_ROW = 10;
+      const selectedSeats = new Map();
+      // Pre-select C5 and C6 as a helpful starting demo state
+      selectedSeats.set("C5", 300);
+      selectedSeats.set("C6", 300);
+
+      let draft = {
+        movieId: "dune-solaris",
+        movieTitle: "Dune: Solaris",
+        theatre: "PVR ICON: Phoenix Palladium",
+        date: "Fri, 28 Nov",
+        time: "07:30 PM",
+        format: "IMAX 2D"
+      };
+
+      const params = new URLSearchParams(window.location.search);
+      try {
+        const stored = localStorage.getItem("cinebook_booking_draft");
+        if (stored) draft = Object.assign(draft, JSON.parse(stored));
+      } catch (e) {}
+
+      if (params.get("theatre")) draft.theatre = params.get("theatre");
+      if (params.get("date")) draft.date = params.get("date");
+      if (params.get("time")) draft.time = params.get("time");
+
+      document.getElementById("seat-movie-title").textContent = draft.movieTitle;
+      document.getElementById("seat-show-meta").textContent = `${draft.theatre} • ${draft.date} • ${draft.time}`;
+
+      function updateSummary() {
+        const seatsArr = Array.from(selectedSeats.keys()).sort();
+        const count = seatsArr.length;
+        let subtotal = 0;
+        selectedSeats.forEach(p => { subtotal += p; });
+        const fee = count * 30;
+        const total = subtotal + fee;
+
+        document.getElementById("summary-seats").textContent = count ? seatsArr.join(", ") : "None selected";
+        document.getElementById("summary-count").textContent = String(count);
+        document.getElementById("summary-subtotal").textContent = `₹${subtotal}`;
+        document.getElementById("summary-fee").textContent = `₹${fee}`;
+        document.getElementById("summary-total").textContent = `₹${total}`;
+
+        const proceedBtn = document.getElementById("proceed-btn");
+        if (count === 0) {
+          proceedBtn.classList.add("opacity-40", "pointer-events-none");
+          proceedBtn.setAttribute("aria-disabled", "true");
+        } else {
+          proceedBtn.classList.remove("opacity-40", "pointer-events-none");
+          proceedBtn.removeAttribute("aria-disabled");
+        }
+
+        try {
+          localStorage.setItem("cinebook_booking_draft", JSON.stringify(Object.assign({}, draft, {
+            seats: seatsArr,
+            ticketCount: count,
+            subtotal: subtotal,
+            fee: fee,
+            total: total
+          })));
+        } catch (e) {}
+      }
+
+      function renderSeatMap() {
+        const container = document.getElementById("seat-map");
+        container.innerHTML = SECTIONS.map(sec => {
+          const rowsHtml = sec.rows.map(row => {
+            const buttons = [];
+            for (let i = 1; i <= SEATS_PER_ROW; i++) {
+              const seatId = `${row.label}${i}`;
+              const isBooked = row.booked.includes(seatId);
+              const isSelected = selectedSeats.has(seatId);
+              const gapClass = i === 5 ? "mr-md" : "";
+
+              let stateClasses = "bg-secondary border-teal-seat text-on-secondary hover:bg-teal-seat cursor-pointer";
+              if (isBooked) {
+                stateClasses = "bg-seat-booked border-outline text-on-seat-booked cursor-not-allowed";
+              } else if (isSelected) {
+                stateClasses = "bg-primary border-coral-bright text-on-primary ring-2 ring-coral-bright/40 cursor-pointer";
+              }
+
+              buttons.push(`
+                <button
+                  type="button"
+                  data-seat="${seatId}"
+                  data-price="${sec.price}"
+                  ${isBooked ? "disabled" : ""}
+                  aria-label="Seat ${seatId}, ${sec.name} ₹${sec.price}, ${isBooked ? "Already booked" : isSelected ? "Selected" : "Available"}"
+                  class="seat-btn ${gapClass} w-9 h-9 rounded-sm border font-mono text-label-md tabular-nums flex items-center justify-center transition-colors duration-state-change ${stateClasses}"
+                >
+                  ${i}
+                </button>
+              `);
+            }
+
+            return `
+              <div class="flex items-center justify-center gap-sm min-w-[460px]">
+                <span class="w-6 font-mono text-label-md text-on-surface-variant text-center">${row.label}</span>
+                <div class="flex items-center gap-xs">${buttons.join("")}</div>
+                <span class="w-6 font-mono text-label-md text-on-surface-variant text-center">${row.label}</span>
+              </div>
+            `;
+          }).join("");
+
+          return `
+            <div class="flex flex-col gap-sm">
+              <div class="flex items-center justify-between border-b border-outline-variant pb-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase tracking-wider">${sec.name}</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">₹${sec.price}</span>
+              </div>
+              <div class="flex flex-col gap-sm pt-xs">${rowsHtml}</div>
+            </div>
+          `;
+        }).join("");
+
+        document.querySelectorAll(".seat-btn:not([disabled])").forEach(btn => {
+          btn.addEventListener("click", function () {
+            const seatId = this.dataset.seat;
+            const price = Number(this.dataset.price);
+            if (selectedSeats.has(seatId)) {
+              selectedSeats.delete(seatId);
+            } else {
+              selectedSeats.set(seatId, price);
+            }
+            renderSeatMap();
+            updateSummary();
+          });
+        });
+      }
+
+      renderSeatMap();
+      updateSummary();
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,6 @@
+{
+  "name": "CineBook",
+  "description": "Interactive cinema seat selection, theatre showtimes, and instant e-ticket booking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
